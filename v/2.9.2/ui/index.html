@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100AI Hub</title>
+<link rel="icon" href="/static/app-icon.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ ICON RAIL ============ -->
+  <aside class="rail">
+    <img class="rail-logo" src="/static/app-icon.png" alt="100AI Hub" title="Home" data-open="home">
+    <button class="tab ri" data-view="home" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+    <button class="tab ri" data-view="video" title="Video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
+    <button class="tab ri" data-view="image" title="Image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
+    <button class="tab ri" data-view="library" title="Library"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <button class="tab ri" data-view="liked" title="Liked"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <button class="tab ri" data-view="hidden" title="Hidden" hidden><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+    <button class="tab ri" data-view="models" title="Models"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+    <span class="rail-grow"></span>
+    <button class="ri" id="btnSettings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="key-dot" id="keyDot"></span></button>
+  </aside>
+
+  <div class="shell">
+  <header class="top">
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-view="home">Home</button>
+      <button class="tab" data-view="video">Video</button>
+      <button class="tab" data-view="image">Image</button>
+      <button class="tab" data-view="library">Library</button>
+      <button class="tab" data-view="liked">Liked</button>
+      <button class="tab" data-view="hidden" hidden>Hidden</button>
+      <button class="tab" data-view="models">Models</button>
+    </nav>
+    <div class="top-right">
+      <button class="proj-btn" id="projBtn" title="Switch project">
+        <span class="pdot" id="projDot"></span><span class="pname" id="projName">No project</span>
+        <svg viewBox="0 0 24 24" class="updown"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+      </button>
+      <div class="pill live" id="livePill" hidden><span class="dot"></span><b id="liveCount">0</b> rendering</div>
+      <div class="pill cred" id="spentPill" title="Spent on finished generations (reAPI's charge where reported, otherwise the estimate)">Spent <b id="spent">$0.00</b></div>
+      <button class="pill bal" id="balPill" title="Your reAPI credit balance. Click to refresh."><span class="bdot"></span>Balance <b id="balance">…</b></button>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <main class="view" id="view-home">
+    <div class="page home-page" id="homePage">
+      <section class="orbit-wrap"><div class="orbit" id="orbit"></div></section>
+      <div class="home-scroll" id="homeScrollHint">▾ scroll for your budget</div>
+      <section class="cockpit" id="cockpit"></section>
+    </div>
+  </main>
+
+  <!-- ============ CREATE (video & image) ============ -->
+  <main class="view active" id="view-create">
+    <div class="feed-scroll" id="feedScroll">
+      <div class="feed-head">
+        <div>
+          <h1 id="createTitle">Create video</h1>
+          <p class="sub" id="createSub">Pick a model, describe your shot and generate. Everything is saved to your library.</p>
+        </div>
+        <div class="tb">
+          <div class="seg sm" id="feedFilter">
+            <button class="active" data-f="all">All</button><button data-f="fav">Liked</button><button data-f="active">Rendering</button>
+          </div>
+          <button class="tb-btn" id="feedLayoutBtn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Layout</span></button>
+        </div>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div class="empty" id="feedEmpty">
+        <div class="empty-logo"><img src="/static/logo-new.jpg" alt=""></div>
+        <h3>Your creations will appear here</h3>
+        <p>Choose a model below, write a prompt and press Generate.<br>Type <b>@</b> in the prompt to tag your uploaded files.</p>
+      </div>
+      <div class="dock-spacer" id="dockSpacer"></div>
+    </div>
+
+    <!-- Composer dock -->
+    <section class="dock" id="dock">
+      <div class="banner warn" id="lowBal" hidden></div>
+      <div class="banner" id="noKey" hidden>Add your reAPI key to start creating. <button class="link" data-open="settings">Open settings</button></div>
+      <div class="dock-top">
+        <button class="model-chip" id="modelChip" title="Choose model">
+          <span class="mav" id="modelAvatar"></span>
+          <span class="mtxt"><b id="modelName">Model</b><small id="modelVariant"></small></span>
+          <svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="modes" id="modes"></div>
+        <span class="basic-tag" id="basicTag" hidden title="reAPI publishes little documentation for this model. Basic controls are shown; you can add any extra parameter under ⚙ → Advanced.">Basic controls</span>
+      </div>
+      <div class="media" id="media" hidden></div>
+      <div class="prompt-box">
+        <div class="pmark" id="pmark" aria-hidden="true"></div>
+        <textarea id="prompt" rows="2" spellcheck="true" placeholder="Describe what you want to create…"></textarea>
+        <div class="mention" id="mention" hidden></div>
+      </div>
+      <div class="tag-warn" id="tagWarn" hidden></div>
+      <div class="dock-bar">
+        <div class="chips" id="chips"></div>
+        <div class="bar-right">
+          <div class="cost"><b id="cost">$0.00</b><small id="costSub"></small></div>
+          <button class="gen" id="btnGen"><span id="genLabel">Generate</span><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ LIBRARY ============ -->
+  <main class="view" id="view-library">
+    <div class="page">
+      <div class="page-head">
+        <div><h1 id="libTitle">Library</h1><p class="sub" id="libSub">Everything you've generated, saved on your computer.</p></div>
+        <div class="lib-tools tb">
+          <button class="tb-btn icon" id="likedToggle" title="Show liked only"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+          <button class="tb-btn" id="layoutBtn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Layout</span></button>
+          <button class="tb-btn" id="filtersBtn"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filters</span><i class="tb-count" id="filterCount" hidden></i></button>
+          <label class="tb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="libSearch" placeholder="Search prompts or models"></label>
+          <button class="tb-btn" id="btnSelect"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button>
+          <button class="tb-btn" id="btnOpenLib">Open folder</button>
+          <button class="tb-btn lockbtn" id="btnLockNow" hidden><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Lock</span></button>
+        </div>
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+      <div class="bulkbar" id="bulkBar" hidden>
+        <b id="bulkCount">0 selected</b>
+        <button class="bb" id="bbAll">Select all</button>
+        <span class="bb-sep"></span>
+        <button class="bb" id="bbExport" title="Save copies to a folder, with the prompt inside each file">Save copies…</button>
+        <button class="bb" id="bbMove">Move to…</button>
+        <button class="bb" id="bbLike">♥ Like</button>
+        <button class="bb" id="bbUnlike">Unlike</button>
+        <button class="bb" id="bbHide">Hide</button>
+        <button class="bb danger" id="bbDelete">Delete</button>
+        <button class="bb bb-close" id="bbClose" title="Done (Esc)">✕</button>
+      </div>
+      <div class="empty" id="libEmpty" hidden><h3 id="libEmptyT">Nothing here</h3><p id="libEmptyP">Try another filter or search.</p></div>
+    </div>
+  </main>
+
+  <!-- ============ MODELS ============ -->
+  <main class="view" id="view-models">
+    <div class="models-page">
+      <aside class="cat-nav" id="catNav"></aside>
+      <div class="models-main">
+        <div class="page-head">
+          <div><h1 id="catTitle">All models</h1><p class="sub" id="catSub"></p></div>
+          <div class="tb"><select class="msort" title="Sort models"><option value="rec">Sort: Recommended</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select><input type="search" id="modelSearch" placeholder="Search models, vendors…"></div>
+        </div>
+        <div class="model-grid" id="modelGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ SETTINGS ============ -->
+  <main class="view" id="view-settings">
+    <div class="page narrow">
+      <div class="page-head"><div><h1>Settings</h1></div></div>
+
+      <section class="card">
+        <h3>reAPI key</h3>
+        <p class="hint">Create a key at <b>reapi.ai → Settings → API Keys</b>. It's stored only on this computer and sent only to reAPI.</p>
+        <div class="row"><input type="password" id="apiKey" placeholder="Paste your reAPI key" spellcheck="false" autocomplete="off"><button class="btn ghost" id="btnShowKey">Show</button></div>
+        <div class="status" id="keyStatus"></div>
+        <div class="row"><button class="btn" id="btnSaveKey">Save key</button><button class="btn ghost" id="btnTestKey">Test connection</button></div>
+      </section>
+
+      <section class="card">
+        <h3>Library folder</h3>
+        <p class="hint">Finished videos and images are saved here.</p>
+        <div class="row"><code id="libPath"></code></div>
+        <div class="row"><button class="btn ghost" id="btnChooseLib">Change folder…</button><button class="btn ghost" id="btnOpenLib2">Open folder</button></div>
+      </section>
+
+      <section class="card">
+        <h3>Uploads from your computer</h3>
+        <p class="hint">reAPI only accepts files as public links. When you add a file from your computer, 100AI Hub puts it on a free hosting service, checks the link really works, and gives reAPI the link. With your own Supabase storage connected (below), everything goes there first. With an ImgBB key, pictures go to ImgBB next. Otherwise it tries Litterbox, Catbox, Uguu, 0x0.st and tmpfiles.org and uses the first one that works on your connection. Anyone with a link can open that file.</p>
+        <label class="lbl">Delete Litterbox uploads after</label>
+        <div class="seg sm" id="expirySeg"><button data-v="1h">1 hour</button><button data-v="12h">12 hours</button><button data-v="24h">24 hours</button><button data-v="72h">3 days</button></div>
+        <label class="lbl">Your own storage (Supabase): recommended</label>
+        <p class="hint">The most reliable option, for videos too. Uploads go to your free Supabase project first and are deleted automatically after 7 days. Free plan: up to 50 MB per file.</p>
+        <input type="text" id="sbUrl" placeholder="Project URL, e.g. https://abcd.supabase.co" spellcheck="false" autocomplete="off">
+        <div class="row"><input type="password" id="sbKey" placeholder="Publishable key (sb_publishable_…) or anon key" spellcheck="false" autocomplete="off"><button class="btn ghost" id="btnSaveSb">Save</button><button class="btn ghost" id="btnClearSb">Remove</button></div>
+        <div class="status" id="sbStatus"></div>
+        <details class="sbsql"><summary>Setup SQL (run once in Supabase → SQL Editor)</summary><pre id="sbSql">insert into storage.buckets (id, name, public, file_size_limit)
+values ('hub-uploads', 'hub-uploads', true, 52428800)
+on conflict (id) do nothing;
+
+create policy "hub upload" on storage.objects for insert to anon with check (bucket_id = 'hub-uploads');
+create policy "hub read"   on storage.objects for select to anon using (bucket_id = 'hub-uploads');
+create policy "hub delete" on storage.objects for delete to anon using (bucket_id = 'hub-uploads');</pre><button class="btn ghost" id="btnCopySql">Copy SQL</button></details>
+        <p class="hint">Optional: a free <b>ImgBB</b> key (api.imgbb.com) hosts <b>images</b> there instead.</p>
+        <div class="row"><input type="password" id="imgbbKey" placeholder="ImgBB key (optional)" spellcheck="false"><button class="btn ghost" id="btnSaveImgbb">Save</button><button class="btn ghost" id="btnClearImgbb">Remove</button></div>
+        <div class="status" id="imgbbStatus"></div>
+        <div class="row"><button class="btn ghost" id="btnTestUploads">Test uploads</button></div>
+        <div class="status col" id="uploadTest"></div>
+      </section>
+
+      <section class="card">
+        <h3>Budget &amp; balance</h3>
+        <p class="hint">Shown on the Home page. Your monthly budget covers all projects. Leave it empty for no budget.</p>
+        <label class="lbl">Monthly budget (USD)</label>
+        <div class="row"><input type="number" id="budgetIn" min="0" step="1" placeholder="e.g. 60"><button class="btn ghost" id="btnSaveBudget">Save</button></div>
+        <label class="lbl">Warn me when my reAPI balance drops below (USD)</label>
+        <div class="row"><input type="number" id="lowBalIn" min="0" step="0.5" placeholder="1"><button class="btn ghost" id="btnSaveLowBal">Save</button></div>
+        <label class="lbl">WaveSpeed costs about this many times reAPI</label>
+        <div class="row"><input type="number" id="wsRatioIn" min="1" step="0.05"><button class="btn ghost" id="btnSaveRatio">Save</button></div>
+        <p class="hint">Used only for the "Saved vs WaveSpeed" estimate. The default 1.98 comes from your own comparison: a 15-second Wan 3.0 video cost $1.43 on WaveSpeed and about $0.72 on reAPI. Prices differ by model, so treat it as a rough guide.</p>
+        <div class="status" id="budgetStatus"></div>
+      </section>
+
+      <section class="card">
+        <h3>Project PINs</h3>
+        <p class="hint">Optional. Give any project its own PIN and you'll be asked for it every time you switch to that project. It locks again when you switch away or close the app.</p>
+        <div id="projPins" class="proj-pins"></div>
+      </section>
+
+      <section class="card">
+        <h3>Privacy PIN</h3>
+        <p class="hint">Protects generations you hide with the eye button. Hidden items are kept out of the feed, Library, Home and search, and their files go in a hidden folder. Press <b>Ctrl+Shift+H</b> and enter your PIN to see them.</p>
+        <div class="row"><button class="btn ghost" id="btnPinSet">Set up PIN</button><button class="btn ghost" id="btnStealthReset" hidden>Forgot PIN?</button></div>
+        <label class="lbl">Lock automatically after (minutes of inactivity)</label>
+        <div class="row"><input type="number" id="idleIn" min="1" max="240" step="1"><button class="btn ghost" id="btnIdleSave">Save</button></div>
+        <div class="reset-box" id="stealthResetBox" hidden>
+          <p class="hint">Without the PIN, hidden items can't be revealed. Resetting <b>permanently deletes every hidden generation</b> and its files, then removes the PIN. Type <b>DELETE</b> to confirm.</p>
+          <div class="row"><input type="text" id="stealthResetIn" placeholder="DELETE" autocomplete="off"><button class="btn danger" id="btnStealthResetGo">Delete hidden items and reset</button></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Updates</h3>
+        <p class="hint">New models and fixes download automatically in the background. You choose when to restart. If an update ever fails to start, the app goes back to the installed version by itself.</p>
+        <div class="status" id="updStatus"></div>
+        <div class="row"><button class="btn ghost" id="btnUpdCheck">Check for updates</button><button class="btn" id="btnUpdRestart" hidden>Restart to update</button><button class="btn" id="btnUpdGet" hidden>Download installer</button></div>
+      </section>
+
+      <section class="card">
+        <h3>Advanced</h3>
+        <label class="lbl">reAPI address</label>
+        <div class="row"><input type="text" id="baseUrl" spellcheck="false"><button class="btn ghost" id="btnSaveBase">Save</button></div>
+        <p class="hint">Leave as https://reapi.ai unless reAPI tells you otherwise.</p>
+      </section>
+
+      <p class="hint foot">100AI Hub <span id="ver"></span> · An independent app for reAPI. Not made by or affiliated with reAPI or the model makers. Prices are estimates from reAPI's public pages; reAPI's charge is shown once a job finishes.</p>
+    </div>
+  </main>
+  </div>
+</div>
+
+<!-- Model picker -->
+<div class="modal" id="pickerModal" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet picker">
+    <div class="picker-head">
+      <h2>Choose a model</h2>
+      <select class="msort" title="Sort models"><option value="rec">Sort: Recommended</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select>
+      <input type="search" id="pickerSearch" placeholder="Search models, vendors…">
+      <button class="x" data-close>×</button>
+    </div>
+    <div class="picker-body">
+      <aside class="cat-nav" id="pickerCats"></aside>
+      <div class="model-grid" id="pickerGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="modal" id="lightbox" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet light">
+    <button class="x" data-close>×</button>
+    <div class="light-media" id="lightMedia"></div>
+    <aside class="light-side" id="lightSide"></aside>
+  </div>
+</div>
+
+<div class="modal" id="pinModal" hidden>
+  <div class="scrim"></div>
+  <div class="sheet pin-sheet" id="pinBody"></div>
+</div>
+
+<div class="popover" id="popover" hidden></div>
+<input type="file" id="filePick" hidden>
+<div class="toasts" id="toasts"></div>
+
+<script src="/static/models.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

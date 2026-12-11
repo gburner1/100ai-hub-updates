@@ -1,12 +1,12 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "min_shell": "2.9.1",
-  "notes": "Automatic updates added.",
+  "notes": "Your own Supabase storage for uploads: reliable video and picture uploads. Set it up in Settings \u2192 Uploads.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "4708f216c5477dad361bd0f8bfeb6d4889173de8a5d98f62440bafe1ac79c68c",
-      "size": 64263
+      "sha256": "9368f0ace9b95ad1dedc87401e6aed2e76d07c9557a790c2ddc93f1f9203acc7",
+      "size": 68441
     },
     {
       "path": "meta.js",
@@ -15,18 +15,18 @@
     },
     {
       "path": "ui/app.css",
-      "sha256": "d3aa0995a5785e2636c8a01a3807bf285c3dd944f2f89ab789eb3fdccd390b1f",
-      "size": 53863
+      "sha256": "ed41b6ba786dca7627c7c62a1340ded203c2ef12861a8d42355fb787b1b36cce",
+      "size": 54161
     },
     {
       "path": "ui/app.js",
-      "sha256": "27aaa56f3e393aaa3d8bf1e0c09ee6a593e5e4dc2181e0ab890b0e394a4cab37",
-      "size": 132083
+      "sha256": "d73f67316304c429accd1bd430aa68a6ac3cc58275c4135ae8efef3307cf0d50",
+      "size": 133493
     },
     {
       "path": "ui/index.html",
-      "sha256": "bbfc8d5a2b4e1c4c0dc2086d7bb7bd0725696d64de91078344f2ca3ff7259649",
-      "size": 18575
+      "sha256": "c67e20cd46f8ba4eb3dd4672de5e6869eabb4be1dbac1aca785099f442955093",
+      "size": 20025
     },
     {
       "path": "ui/models.js",
