@@ -1,0 +1,37 @@
+{
+  "version": "2.9.1",
+  "min_shell": "2.9.1",
+  "notes": "Automatic updates added.",
+  "files": [
+    {
+      "path": "engine.js",
+      "sha256": "4708f216c5477dad361bd0f8bfeb6d4889173de8a5d98f62440bafe1ac79c68c",
+      "size": 64263
+    },
+    {
+      "path": "meta.js",
+      "sha256": "9e1346052ea85006218121fb27bbb3aae92a07d31aedb245e24da532ae08eb98",
+      "size": 9661
+    },
+    {
+      "path": "ui/app.css",
+      "sha256": "d3aa0995a5785e2636c8a01a3807bf285c3dd944f2f89ab789eb3fdccd390b1f",
+      "size": 53863
+    },
+    {
+      "path": "ui/app.js",
+      "sha256": "27aaa56f3e393aaa3d8bf1e0c09ee6a593e5e4dc2181e0ab890b0e394a4cab37",
+      "size": 132083
+    },
+    {
+      "path": "ui/index.html",
+      "sha256": "bbfc8d5a2b4e1c4c0dc2086d7bb7bd0725696d64de91078344f2ca3ff7259649",
+      "size": 18575
+    },
+    {
+      "path": "ui/models.js",
+      "sha256": "04d7110433ff7ac6ee3efcc257e8288bec052c559b05b35c45356d6fbf07aa96",
+      "size": 74897
+    }
+  ]
+}
