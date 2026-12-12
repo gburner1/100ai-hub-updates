@@ -1,11 +1,11 @@
 {
-  "version": "2.9.6",
+  "version": "2.9.7",
   "min_shell": "2.9.1",
-  "notes": "Name, colour and turn off providers; rename models; preferred provider with fallback; backup and restore.",
+  "notes": "Fix: HappyWan Reference mode with pictures only (error 80007).",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "8b3b89785e461988da5c7dc93a6d5f1225959648511ed2dc67f60f681fb04f16",
+      "sha256": "ef64bc5d9db974b67dda7c4b4e7651c17936df9bd880197bee4df55c1308fde9",
       "size": 83123
     },
     {
@@ -30,8 +30,8 @@
     },
     {
       "path": "ui/models.js",
-      "sha256": "894fa35c803293746e4221dcc4bab444fd30f9cd7e771e289f170f403c4d5f61",
-      "size": 80199
+      "sha256": "96305f691969bde26e0109c047fc2ba8904686fe181e5e308cf5b75ed66fb102",
+      "size": 80350
     }
   ]
 }
