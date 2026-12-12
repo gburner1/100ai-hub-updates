@@ -1,11 +1,11 @@
 {
-  "version": "2.9.3",
+  "version": "2.9.4",
   "min_shell": "2.9.1",
-  "notes": "New: Krea 2, Vivix W1.2 and Wan 3.0 at about half price, using your own keys (Settings \u2192 Other providers).",
+  "notes": "Provider colours and filter in the model picker, one Wan 3.0 card that picks the cheapest provider, spending by provider.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "1fe7c5cdf1adb001b2ebc2ffa4f49660e0e481c08b017c92e200c7ec67488c8a",
+      "sha256": "906349c3875a2117d07bd8690c348efb7df24e0a69a6dc308a108b2084e454db",
       "size": 77693
     },
     {
@@ -15,13 +15,13 @@
     },
     {
       "path": "ui/app.css",
-      "sha256": "c2fa4304bc01a406fa2e5b762ab70b14161f17989c79fa6f2b32b637c3ec0ba3",
-      "size": 54211
+      "sha256": "d366df75e7d96aa2bf1e2d749baeb3d4ba49ec586722c66ca44e6017ab8374b7",
+      "size": 55338
     },
     {
       "path": "ui/app.js",
-      "sha256": "87a6cfde5784853bfb46c19f4f1daf9fcd6052a58379ace016a14e2ca77c4285",
-      "size": 134823
+      "sha256": "52c27203d50a9f216837dbd4f20a133744b2c955a67a07359c4eed1457930998",
+      "size": 141405
     },
     {
       "path": "ui/index.html",
@@ -30,8 +30,8 @@
     },
     {
       "path": "ui/models.js",
-      "sha256": "ac7b216ceb5946b8312640a44d7ce7355ed56195b05f976891db34126c920c67",
-      "size": 80604
+      "sha256": "894fa35c803293746e4221dcc4bab444fd30f9cd7e771e289f170f403c4d5f61",
+      "size": 80199
     }
   ]
 }
