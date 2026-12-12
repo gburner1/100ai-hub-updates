@@ -1,12 +1,12 @@
 {
-  "version": "2.9.5",
+  "version": "2.9.6",
   "min_shell": "2.9.1",
-  "notes": "Automatic switch to the other provider when one refuses, Retry via buttons, savings on the Generate button, Test buttons for keys, Vivix balance and empty-balance warnings.",
+  "notes": "Name, colour and turn off providers; rename models; preferred provider with fallback; backup and restore.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "fd43851f713e984a77c600b5731f46b2bea53189c7c743c749aac66dc07bb992",
-      "size": 80099
+      "sha256": "8b3b89785e461988da5c7dc93a6d5f1225959648511ed2dc67f60f681fb04f16",
+      "size": 83123
     },
     {
       "path": "meta.js",
@@ -15,18 +15,18 @@
     },
     {
       "path": "ui/app.css",
-      "sha256": "88acb48b5916d6f98cb677e9164751d411b58cd7a7c7781087911296ab3afd9f",
-      "size": 55502
+      "sha256": "d4dcc5874ceab1f5c0329e2e5c9c80c88701ae8458d53a7caab3b92f0415635f",
+      "size": 56933
     },
     {
       "path": "ui/app.js",
-      "sha256": "88a2f6e5b29ea1f704f72a4743fe8ce26876a226913128d955ba6303ccdac9b1",
-      "size": 146704
+      "sha256": "48a25f43e7aa523d6b58537751691fec1f128274896a851727b17b0eb62bbcc3",
+      "size": 152924
     },
     {
       "path": "ui/index.html",
-      "sha256": "602ceb1e69d43be608a1279dcf08189975273f229885d6565778a8eaf0bf5f66",
-      "size": 21582
+      "sha256": "4db7c3880f4c418f61e7f56533a8b0d801a74e122201bbd1a4d4e4ec53f6f66d",
+      "size": 22744
     },
     {
       "path": "ui/models.js",
