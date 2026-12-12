@@ -1,12 +1,12 @@
 {
-  "version": "2.9.2",
+  "version": "2.9.3",
   "min_shell": "2.9.1",
-  "notes": "Your own Supabase storage for uploads: reliable video and picture uploads. Set it up in Settings \u2192 Uploads.",
+  "notes": "New: Krea 2, Vivix W1.2 and Wan 3.0 at about half price, using your own keys (Settings \u2192 Other providers).",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "9368f0ace9b95ad1dedc87401e6aed2e76d07c9557a790c2ddc93f1f9203acc7",
-      "size": 68441
+      "sha256": "1fe7c5cdf1adb001b2ebc2ffa4f49660e0e481c08b017c92e200c7ec67488c8a",
+      "size": 77693
     },
     {
       "path": "meta.js",
@@ -15,23 +15,23 @@
     },
     {
       "path": "ui/app.css",
-      "sha256": "ed41b6ba786dca7627c7c62a1340ded203c2ef12861a8d42355fb787b1b36cce",
-      "size": 54161
+      "sha256": "c2fa4304bc01a406fa2e5b762ab70b14161f17989c79fa6f2b32b637c3ec0ba3",
+      "size": 54211
     },
     {
       "path": "ui/app.js",
-      "sha256": "d73f67316304c429accd1bd430aa68a6ac3cc58275c4135ae8efef3307cf0d50",
-      "size": 133493
+      "sha256": "87a6cfde5784853bfb46c19f4f1daf9fcd6052a58379ace016a14e2ca77c4285",
+      "size": 134823
     },
     {
       "path": "ui/index.html",
-      "sha256": "c67e20cd46f8ba4eb3dd4672de5e6869eabb4be1dbac1aca785099f442955093",
-      "size": 20025
+      "sha256": "3533fbf7c43b05957eb4d4db12cbcb17798b3701553301faa7d108fecf52bd5e",
+      "size": 21531
     },
     {
       "path": "ui/models.js",
-      "sha256": "04d7110433ff7ac6ee3efcc257e8288bec052c559b05b35c45356d6fbf07aa96",
-      "size": 74897
+      "sha256": "ac7b216ceb5946b8312640a44d7ce7355ed56195b05f976891db34126c920c67",
+      "size": 80604
     }
   ]
 }
