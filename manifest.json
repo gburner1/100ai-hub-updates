@@ -1,12 +1,12 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "min_shell": "2.9.1",
-  "notes": "Provider colours and filter in the model picker, one Wan 3.0 card that picks the cheapest provider, spending by provider.",
+  "notes": "Automatic switch to the other provider when one refuses, Retry via buttons, savings on the Generate button, Test buttons for keys, Vivix balance and empty-balance warnings.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "906349c3875a2117d07bd8690c348efb7df24e0a69a6dc308a108b2084e454db",
-      "size": 77693
+      "sha256": "fd43851f713e984a77c600b5731f46b2bea53189c7c743c749aac66dc07bb992",
+      "size": 80099
     },
     {
       "path": "meta.js",
@@ -15,18 +15,18 @@
     },
     {
       "path": "ui/app.css",
-      "sha256": "d366df75e7d96aa2bf1e2d749baeb3d4ba49ec586722c66ca44e6017ab8374b7",
-      "size": 55338
+      "sha256": "88acb48b5916d6f98cb677e9164751d411b58cd7a7c7781087911296ab3afd9f",
+      "size": 55502
     },
     {
       "path": "ui/app.js",
-      "sha256": "52c27203d50a9f216837dbd4f20a133744b2c955a67a07359c4eed1457930998",
-      "size": 141405
+      "sha256": "88a2f6e5b29ea1f704f72a4743fe8ce26876a226913128d955ba6303ccdac9b1",
+      "size": 146704
     },
     {
       "path": "ui/index.html",
-      "sha256": "3533fbf7c43b05957eb4d4db12cbcb17798b3701553301faa7d108fecf52bd5e",
-      "size": 21531
+      "sha256": "602ceb1e69d43be608a1279dcf08189975273f229885d6565778a8eaf0bf5f66",
+      "size": 21582
     },
     {
       "path": "ui/models.js",
