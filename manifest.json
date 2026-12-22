@@ -1,12 +1,12 @@
 {
-  "version": "2.9.8",
+  "version": "2.9.9",
   "min_shell": "2.9.1",
-  "notes": "New video models: Seedance 2.6, Seedance 2.6 Flash, Muse Video 2, PixVerse V7, Kling 4.5 Preview, HappyWan Prime.",
+  "notes": "New: the app checks reAPI's model list daily and tells you when new video or image models appear.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "fa4b808694bf21a3bbc753db9320f763aa1d78e2ba65230c32bba86cc395f2dc",
-      "size": 83123
+      "sha256": "e852f09a84b1d6c56866f5d934dfc0817e0bc8a60cf2a7543e7e713489320803",
+      "size": 86116
     },
     {
       "path": "meta.js",
@@ -15,18 +15,18 @@
     },
     {
       "path": "ui/app.css",
-      "sha256": "d4dcc5874ceab1f5c0329e2e5c9c80c88701ae8458d53a7caab3b92f0415635f",
-      "size": 56933
+      "sha256": "ea5a7c99e40e1e45d573104afbc5678fbf6539ba0cd2fe4120d19e612626bd90",
+      "size": 57324
     },
     {
       "path": "ui/app.js",
-      "sha256": "48a25f43e7aa523d6b58537751691fec1f128274896a851727b17b0eb62bbcc3",
-      "size": 152924
+      "sha256": "6c162f7a680b936680c3fd1f957ef3bf3761671d28abb43756bad23c53202be4",
+      "size": 156021
     },
     {
       "path": "ui/index.html",
-      "sha256": "4db7c3880f4c418f61e7f56533a8b0d801a74e122201bbd1a4d4e4ec53f6f66d",
-      "size": 22744
+      "sha256": "d058e0738700164189e2b341b250b5e0ba0a82afb7ae88a7f8f45b2db97f0d79",
+      "size": 23109
     },
     {
       "path": "ui/models.js",
