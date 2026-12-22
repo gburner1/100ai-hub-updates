@@ -1,11 +1,11 @@
 {
-  "version": "2.9.7",
+  "version": "2.9.8",
   "min_shell": "2.9.1",
-  "notes": "Fix: HappyWan Reference mode with pictures only (error 80007).",
+  "notes": "New video models: Seedance 2.6, Seedance 2.6 Flash, Muse Video 2, PixVerse V7, Kling 4.5 Preview, HappyWan Prime.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "ef64bc5d9db974b67dda7c4b4e7651c17936df9bd880197bee4df55c1308fde9",
+      "sha256": "fa4b808694bf21a3bbc753db9320f763aa1d78e2ba65230c32bba86cc395f2dc",
       "size": 83123
     },
     {
@@ -30,8 +30,8 @@
     },
     {
       "path": "ui/models.js",
-      "sha256": "96305f691969bde26e0109c047fc2ba8904686fe181e5e308cf5b75ed66fb102",
-      "size": 80350
+      "sha256": "b720a1dc1ff132c8d2378d2b1877bcd2256abc566a3168a0606773dbd8b1d28f",
+      "size": 87124
     }
   ]
 }
