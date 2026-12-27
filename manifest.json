@@ -1,12 +1,12 @@
 {
-  "version": "2.9.9",
+  "version": "2.9.10",
   "min_shell": "2.9.1",
-  "notes": "New: the app checks reAPI's model list daily and tells you when new video or image models appear.",
+  "notes": "New: Muse Image 2, FLUX 3.1 Image, FLUX 3.1 Video. The New on reAPI check now compares against what the app really has.",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "e852f09a84b1d6c56866f5d934dfc0817e0bc8a60cf2a7543e7e713489320803",
-      "size": 86116
+      "sha256": "ef5a0d94256032fbf46e48ba6222a58264b7308b64d9a616ee76636e071d6cf3",
+      "size": 87511
     },
     {
       "path": "meta.js",
@@ -30,8 +30,8 @@
     },
     {
       "path": "ui/models.js",
-      "sha256": "b720a1dc1ff132c8d2378d2b1877bcd2256abc566a3168a0606773dbd8b1d28f",
-      "size": 87124
+      "sha256": "6aea197e4cb80e53f7741446db0f29078dde47ecec498dd8474d403c634894a3",
+      "size": 91446
     }
   ]
 }
